@@ -1,0 +1,143 @@
+/* ==========================================================================
+   DSH-Tavern 设计语言 · 令牌层（v3.0）
+   唯一语义来源：本文件只定义设计决策，不写具体页面布局。
+   页面与组件一律读取 --tui-*，不再直接散落十六进制色值、圆角、字号与动效时长。
+   宿主主题（--dsw-* / --dsh-tavern-* / --fork-*）只在本层被引用，不在这里被改写。
+   ========================================================================== */
+
+:root,
+body,
+[data-dsh-card-stage-scheme] {
+  /* ---- 表面与文字 ---- */
+  --tui-color-canvas: var(--fork-surface-2, var(--dsw-specific-sidebar-fill, var(--dsw-alias-bg-base)));
+  --tui-color-bg: var(--fork-surface, var(--dsh-tavern-accent-cream, var(--dsw-alias-bg-base)));
+  --tui-color-surface: var(--dsw-alias-bg-layer-1, var(--tui-color-bg));
+  --tui-color-surface-muted: color-mix(in srgb, var(--tui-color-surface) 55%, transparent);
+  --tui-color-control-bg: color-mix(in srgb, var(--dsw-alias-bg-layer-2, var(--tui-color-canvas, var(--tui-color-bg))) 55%, transparent);
+  --tui-color-control-bg-solid: var(--dsw-specific-input-major, var(--tui-color-surface));
+  --tui-color-hover: var(--fork-hover, var(--dsw-alias-interactive-bg-hover, color-mix(in srgb, var(--tui-color-ink) 7%, transparent)));
+  --tui-color-ink: var(--fork-ink, var(--dsh-tavern-accent-ink, var(--dsw-alias-label-primary)));
+  --tui-color-ink-2: var(--fork-ink-2, var(--dsh-tavern-accent-muted, var(--dsw-alias-label-secondary)));
+  --tui-color-ink-3: var(--fork-ink-3, var(--dsw-alias-label-tertiary));
+
+  /* ---- 边框与强调 ---- */
+  --tui-color-border: var(--fork-hairline, var(--dsh-tavern-accent-hairline, var(--dsw-alias-border-l2)));
+  --tui-color-border-strong: var(--dsw-alias-border-l3, color-mix(in srgb, var(--tui-color-ink) 20%, transparent));
+  --tui-color-accent: var(--fork-accent, var(--dsh-tavern-accent, var(--dsw-alias-brand-primary)));
+  --tui-color-accent-active: var(--dsh-tavern-accent-active, var(--tui-color-accent));
+  --tui-color-accent-soft: var(--fork-accent-soft, var(--dsh-tavern-accent-soft, color-mix(in srgb, var(--tui-color-accent) 14%, transparent)));
+  --tui-color-accent-soft-strong: color-mix(in srgb, var(--tui-color-accent) 16%, transparent);
+  --tui-color-accent-border: var(--dsh-tavern-accent-border, color-mix(in srgb, var(--tui-color-accent) 42%, transparent));
+  --tui-color-on-accent: var(--dsw-alias-label-primary-foreground, #fff);
+
+  /* ---- 语义状态 ---- */
+  --tui-color-success: var(--dsh-ctx-ok, var(--dsw-alias-state-success-primary, #3f8f6b));
+  --tui-color-warning: var(--dsh-ctx-warn, var(--dsw-alias-state-warning-primary, #d9942a));
+  --tui-color-danger: var(--dsh-ctx-danger, var(--dsw-alias-state-error-primary, var(--dsh-tavern-accent-error, #c64545)));
+  --tui-color-info: var(--dsh-ctx-story, var(--dsw-alias-state-business-primary, #4c78bf));
+  --tui-color-success-soft: color-mix(in srgb, var(--tui-color-success) 12%, transparent);
+  --tui-color-warning-soft: color-mix(in srgb, var(--tui-color-warning) 10%, transparent);
+  --tui-color-danger-soft: color-mix(in srgb, var(--tui-color-danger) 12%, transparent);
+  --tui-color-info-soft: color-mix(in srgb, var(--tui-color-info) 12%, transparent);
+  --tui-color-success-border: color-mix(in srgb, var(--tui-color-success) 34%, transparent);
+  --tui-color-warning-border: color-mix(in srgb, var(--tui-color-warning) 30%, transparent);
+  --tui-color-danger-border: color-mix(in srgb, var(--tui-color-danger) 30%, transparent);
+  --tui-color-info-border: color-mix(in srgb, var(--tui-color-info) 30%, transparent);
+
+  /* ---- 面板与字段 ---- */
+  --tui-color-panel-bg: color-mix(in srgb, var(--tui-color-accent) 6%, var(--tui-color-bg));
+  --tui-color-panel-border: color-mix(in srgb, var(--tui-color-accent) 18%, var(--tui-color-border));
+  --tui-color-field-bg: var(--tui-color-control-bg);
+  --tui-color-field-border: var(--tui-color-border);
+  --tui-color-field-focus-border: var(--dsw-focus-ring-color, var(--tui-color-accent));
+
+  /* ---- 圆角 ---- */
+  --tui-radius-xs: 6px;
+  --tui-radius-sm: 8px;
+  --tui-radius-md: 10px;
+  --tui-radius-lg: 12px;
+  --tui-radius-xl: 16px;
+  --tui-radius-pill: 999px;
+
+  /* ---- 间距刻度（4 的倍数，外加 2px 发丝级） ---- */
+  --tui-space-1: 2px;
+  --tui-space-2: 4px;
+  --tui-space-3: 6px;
+  --tui-space-4: 8px;
+  --tui-space-5: 10px;
+  --tui-space-6: 12px;
+  --tui-space-7: 14px;
+  --tui-space-8: 16px;
+  --tui-space-9: 20px;
+  --tui-space-10: 24px;
+
+  /* ---- 字体与字号层级 ----
+     中文优先：避免 Windows 上西文走 Segoe UI、汉字走雅黑造成同句两套字形。
+     不内嵌字体文件；MiSans / 霞鹜文楷等开源字体作为可选自托管增强，见设计规范。 */
+  --tui-font-sans: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --tui-font-display: var(--tui-font-sans);
+  --tui-font-reading: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "SimSun", serif;
+  --tui-font-mono: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+  --tui-text-xs: 11px;
+  --tui-text-sm: 12px;
+  --tui-text-base: 13px;
+  --tui-text-md: 14px;
+  --tui-text-lg: 16px;
+  --tui-text-xl: 18px;
+  --tui-text-2xl: 20px;
+  --tui-leading-tight: 1.3;
+  --tui-leading-normal: 1.5;
+  --tui-leading-relaxed: 1.6;
+  --tui-weight-regular: 400;
+  --tui-weight-medium: 500;
+  --tui-weight-semibold: 600;
+
+  /* ---- 控件与布局尺寸 ---- */
+  --tui-control-xs: 28px;
+  --tui-control-sm: 30px;
+  --tui-control-md: 34px;
+  --tui-control-lg: 40px;
+  --tui-control-radius: var(--tui-radius-sm);
+  --tui-page-max: 760px;
+  --tui-page-pad-x: var(--tui-space-9);
+  --tui-page-pad-y: var(--tui-space-7);
+  --tui-row-sm: 44px;
+  --tui-row-md: 52px;
+  --tui-row-lg: 62px;
+  --tui-focus-ring: 2px solid var(--tui-color-accent);
+  --tui-focus-offset: 2px;
+
+  /* ---- 动效 ---- */
+  --tui-motion-fast: 120ms;
+  --tui-motion-base: 160ms;
+  --tui-motion-slow: 240ms;
+  --tui-ease-out: var(--dsh-motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  --tui-ease-in: var(--dsh-motion-ease-in, cubic-bezier(0.4, 0, 1, 1));
+
+  /* ---- 阴影与遮罩 ---- */
+  --tui-color-shadow: #1c1915;
+  --tui-shadow-sm: 0 1px 3px color-mix(in srgb, var(--tui-color-shadow) 8%, transparent);
+  --tui-shadow-md: 0 8px 24px color-mix(in srgb, var(--tui-color-shadow) 18%, transparent);
+  --tui-shadow-lg: 0 18px 54px color-mix(in srgb, var(--tui-color-shadow) 34%, transparent);
+  --tui-overlay-bg: color-mix(in srgb, var(--tui-color-shadow) 48%, transparent);
+}
+
+@media (max-width: 1023px), (pointer: coarse) {
+  :root,
+  body,
+  [data-dsh-card-stage-scheme] {
+    --tui-control-sm: 36px;
+    --tui-control-md: 40px;
+    --tui-control-lg: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  body,
+  [data-dsh-card-stage-scheme] {
+    --tui-motion-fast: 1ms;
+    --tui-motion-base: 1ms;
+    --tui-motion-slow: 1ms;
+  }
+}

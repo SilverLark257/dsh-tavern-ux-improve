@@ -1,0 +1,563 @@
+/* ==========================================================================
+   DSH-Tavern 设计语言 · 组件层（v3.0）
+   两个职责：
+   1) 定义 .tui-* 标准组件，供后续页面直接复用；
+   2) 把历史页面里的 .ap-* / .dsh-tavern-* 常用控件桥接到同一批令牌，
+      页面布局保留，但按钮、输入、标题、标签、卡片、弹窗的视觉决策只来自 tokens.css。
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 标准组件：.tui-*
+   -------------------------------------------------------------------------- */
+.tui-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--tui-page-max);
+  margin: 0 auto;
+  padding: var(--tui-page-pad-y) var(--tui-page-pad-x) var(--tui-space-10);
+  color: var(--tui-color-ink);
+  font-family: var(--tui-font-sans);
+  font-size: var(--tui-text-base);
+  line-height: var(--tui-leading-relaxed);
+}
+.tui-page-head { display: flex; align-items: center; gap: var(--tui-space-6); margin-bottom: var(--tui-space-6); }
+.tui-page-head-copy { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--tui-space-1); min-width: 0; }
+.tui-page-title {
+  margin: 0;
+  color: var(--tui-color-ink);
+  font-family: var(--tui-font-sans);
+  font-size: var(--tui-text-2xl);
+  font-weight: var(--tui-weight-semibold);
+  letter-spacing: -.01em;
+  line-height: 1.35;
+}
+.tui-page-desc { margin: 0; color: var(--tui-color-ink-2); font-size: var(--tui-text-sm); line-height: var(--tui-leading-relaxed); }
+.tui-section { padding: var(--tui-space-7) 0 var(--tui-space-1); }
+.tui-section + .tui-section { margin-top: var(--tui-space-4); padding-top: var(--tui-space-7); border-top: 1px solid var(--tui-color-border); }
+.tui-section-head { display: flex; align-items: center; gap: var(--tui-space-4); min-height: 32px; margin-bottom: var(--tui-space-3); padding-bottom: var(--tui-space-3); border-bottom: 1px solid var(--tui-color-border); }
+.tui-section-head h3 { margin: 0; color: var(--tui-color-ink); font-size: var(--tui-text-base); font-weight: var(--tui-weight-semibold); line-height: 1.4; }
+.tui-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tui-space-4); margin: 0 0 var(--tui-space-6); }
+
+.tui-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: var(--tui-control-md);
+  min-height: var(--tui-control-md);
+  padding: 0 var(--tui-space-6);
+  border: 1px solid var(--tui-color-border);
+  border-radius: var(--tui-control-radius);
+  background: var(--tui-color-control-bg);
+  color: var(--tui-color-ink);
+  font-family: var(--tui-font-sans);
+  font-size: var(--tui-text-sm);
+  font-weight: var(--tui-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--tui-motion-fast) var(--tui-ease-out), border-color var(--tui-motion-fast) var(--tui-ease-out), color var(--tui-motion-fast) var(--tui-ease-out);
+}
+.tui-btn:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--tui-color-accent) 45%, var(--tui-color-border));
+  background: var(--tui-color-accent-soft);
+  color: var(--tui-color-accent-active);
+}
+.tui-btn:disabled { opacity: .55; cursor: default; }
+.tui-btn--sm { height: var(--tui-control-sm); min-height: var(--tui-control-sm); padding: 0 var(--tui-space-5); }
+.tui-btn--xs { height: var(--tui-control-xs); min-height: var(--tui-control-xs); padding: 0 var(--tui-space-4); font-size: var(--tui-text-xs); }
+.tui-btn--primary { border-color: transparent; background: var(--tui-color-accent); color: var(--tui-color-on-accent); }
+.tui-btn--primary:hover:not(:disabled) { border-color: transparent; background: var(--tui-color-accent-active); color: var(--tui-color-on-accent); }
+.tui-btn--soft { border-color: var(--tui-color-accent-border); background: var(--tui-color-accent-soft); color: var(--tui-color-accent-active); }
+.tui-btn--ghost { border-color: transparent; background: transparent; color: var(--tui-color-ink-2); }
+.tui-btn--ghost:hover:not(:disabled) { border-color: transparent; background: var(--tui-color-hover); color: var(--tui-color-ink); }
+.tui-btn--danger { border-color: var(--tui-color-danger-border); background: var(--tui-color-danger-soft); color: var(--tui-color-danger); }
+.tui-icon-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tui-control-md);
+  min-width: var(--tui-control-md);
+  height: var(--tui-control-md);
+  min-height: var(--tui-control-md);
+  padding: 0;
+  border: 1px solid var(--tui-color-border);
+  border-radius: var(--tui-control-radius);
+  background: var(--tui-color-control-bg);
+  color: var(--tui-color-ink-2);
+  cursor: pointer;
+  transition: background-color var(--tui-motion-fast) var(--tui-ease-out), border-color var(--tui-motion-fast) var(--tui-ease-out), color var(--tui-motion-fast) var(--tui-ease-out);
+}
+.tui-icon-btn:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--tui-color-accent) 45%, var(--tui-color-border));
+  background: var(--tui-color-accent-soft);
+  color: var(--tui-color-accent-active);
+}
+.tui-icon-btn:disabled { opacity: .55; cursor: default; }
+
+.tui-input,
+.tui-select,
+.tui-textarea {
+  box-sizing: border-box;
+  height: var(--tui-control-md);
+  padding: 0 var(--tui-space-6);
+  border: 1px solid var(--tui-color-field-border);
+  border-radius: var(--tui-control-radius);
+  outline: none;
+  background: var(--tui-color-field-bg);
+  color: var(--tui-color-ink);
+  font-family: var(--tui-font-sans);
+  font-size: var(--tui-text-sm);
+  line-height: var(--tui-leading-normal);
+  transition: border-color var(--tui-motion-fast) var(--tui-ease-out), box-shadow var(--tui-motion-fast) var(--tui-ease-out);
+}
+.tui-textarea { height: auto; min-height: 96px; padding: var(--tui-space-4) var(--tui-space-6); line-height: var(--tui-leading-relaxed); resize: vertical; }
+.tui-input::placeholder, .tui-textarea::placeholder { color: var(--tui-color-ink-3); }
+.tui-input:focus, .tui-select:focus, .tui-textarea:focus {
+  border-color: var(--tui-color-field-focus-border);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tui-color-accent) 20%, transparent);
+}
+
+.tui-tag {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  height: 24px;
+  padding: 0 var(--tui-space-4);
+  border-radius: var(--tui-radius-xs);
+  background: color-mix(in srgb, var(--tui-color-ink) 6%, transparent);
+  color: var(--tui-color-ink-2);
+  font-size: var(--tui-text-xs);
+  font-weight: var(--tui-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+}
+.tui-tag--sm { height: 18px; padding: 0 var(--tui-space-3); border-radius: 5px; }
+.tui-tag--accent { background: var(--tui-color-accent-soft); color: var(--tui-color-accent-active); }
+.tui-tag--success { background: var(--tui-color-success-soft); color: var(--tui-color-success); }
+.tui-tag--warning { background: var(--tui-color-warning-soft); color: var(--tui-color-warning); }
+.tui-tag--danger { background: var(--tui-color-danger-soft); color: var(--tui-color-danger); }
+
+.tui-card {
+  box-sizing: border-box;
+  border: 1px solid var(--tui-color-border);
+  border-radius: var(--tui-radius-lg);
+  background: var(--tui-color-surface);
+  color: var(--tui-color-ink);
+  box-shadow: var(--tui-shadow-sm);
+}
+.tui-card--interactive { cursor: pointer; transition: border-color var(--tui-motion-base) var(--tui-ease-out), box-shadow var(--tui-motion-base) var(--tui-ease-out); }
+.tui-card--interactive:hover { border-color: var(--tui-color-accent-border); box-shadow: var(--tui-shadow-md); }
+.tui-row { box-sizing: border-box; display: flex; align-items: center; gap: var(--tui-space-5); min-height: var(--tui-row-md); padding: var(--tui-space-4) var(--tui-space-3); border-bottom: 1px solid var(--tui-color-border); }
+.tui-row:last-child { border-bottom: 0; }
+.tui-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--tui-space-4); padding: 40px var(--tui-space-10); color: var(--tui-color-ink-2); font-size: var(--tui-text-sm); line-height: var(--tui-leading-relaxed); text-align: center; }
+.tui-dialog { box-sizing: border-box; border: 1px solid var(--tui-color-border); border-radius: var(--tui-radius-xl); background: var(--tui-color-bg); color: var(--tui-color-ink); box-shadow: var(--tui-shadow-lg); }
+
+/* 统一焦点环：所有标准与历史控件同一强调色、同一偏移。 */
+:is(.tui-btn, .tui-icon-btn, .tui-input, .tui-select, .tui-textarea, .dsh-tavern-btn, .dsh-card-ui-btn, .dsh-card-ui-icon-btn, .dsh-tavern-task-card, .dsh-tavern-card-grid-open, .dsh-tavern-wb-zone, .dsh-tavern-wb-home, .dsh-tavern-wb-chip-main, .dsh-tavern-memory-tab):focus-visible {
+  outline: var(--tui-focus-ring);
+  outline-offset: var(--tui-focus-offset);
+}
+
+/* --------------------------------------------------------------------------
+   2. 历史页面兼容桥：页面壳、标题、说明
+   -------------------------------------------------------------------------- */
+:is(.dsh-tavern-library, .dsh-tavern-presets, .dsh-tavern-resources, .dsh-tavern-user-profile, .dsh-tavern-card-memory, .dsh-tavern-skills, .dsh-tavern-card-library, .dsh-tavern-card-detail, .dsh-tavern-status:not(.dsh-tavern-status-dashboard)) > .dsh-tavern-status-head > :is(.dsh-tavern-status-title, .dsh-tavern-status-role, strong),
+.ap-library > .ap-head h2,
+.ap-ui .ap-head h2 {
+  margin: 0;
+  color: var(--tui-color-ink);
+  font-family: var(--tui-font-sans);
+  font-size: var(--tui-text-2xl);
+  font-weight: var(--tui-weight-semibold);
+  letter-spacing: -.01em;
+  line-height: 1.35;
+}
+.ap-head p,
+.ap-head .ap-sub,
+.ap-section-desc,
+.dsh-tavern-settings-desc,
+.dsh-tavern-question-sub,
+.dsh-tavern-card-library > .dsh-tavern-status-head .dsh-tavern-question-sub,
+.dsh-tavern-card-detail > .dsh-tavern-status-head .dsh-tavern-question-sub,
+.dsh-tavern-card-library > .dsh-tavern-card-import-hint {
+  color: var(--tui-color-ink-2);
+  font-family: var(--tui-font-sans);
+  font-size: var(--tui-text-sm);
+  line-height: var(--tui-leading-relaxed);
+}
+.ap-ui.ap-stage .ap-stage-page .ap-cat-add {
+  width: var(--tui-control-lg);
+  height: var(--tui-control-lg);
+  border-radius: var(--tui-radius-md);
+  border-color: var(--tui-color-border-strong);
+  color: var(--tui-color-ink-2);
+}
+.ap-ui.ap-stage .ap-stage-page .ap-cat-add:hover:not(:disabled) {
+  border-color: var(--tui-color-accent);
+  background: var(--tui-color-accent-soft);
+  color: var(--tui-color-accent-active);
+}
+
+/* --------------------------------------------------------------------------
+   3. 历史页面兼容桥：工具条、搜索框、图标按钮、文本按钮
+   -------------------------------------------------------------------------- */
+.ap-library .ap-pack-toolbar,
+.ap-home .ap-pack-toolbar,
+.ap-ui .ap-pack-toolbar {
+  gap: var(--tui-space-4);
+  margin-bottom: var(--tui-space-6);
+}
+.ap-library .ap-search > input,
+.ap-home .ap-search > input,
+.dsh-tavern-card-search > input.dsh-tavern-card-search-input,
+.dsh-tavern-library-search {
+  box-sizing: border-box;
+  height: var(--tui-control-md) !important;
+  min-height: var(--tui-control-md) !important;
+  padding: 0 var(--tui-space-6) 0 32px !important;
+  border: 1px solid var(--tui-color-field-border) !important;
+  border-radius: var(--tui-control-radius) !important;
+  background: var(--tui-color-field-bg) !important;
+  color: var(--tui-color-ink) !important;
+  font-family: var(--tui-font-sans) !important;
+  font-size: var(--tui-text-sm) !important;
+  transition: border-color var(--tui-motion-fast) var(--tui-ease-out), box-shadow var(--tui-motion-fast) var(--tui-ease-out);
+}
+.ap-library .ap-search > input::placeholder,
+.ap-home .ap-search > input::placeholder,
+.dsh-tavern-card-search > input.dsh-tavern-card-search-input::placeholder,
+.dsh-tavern-library-search::placeholder {
+  color: var(--tui-color-ink-3);
+}
+.ap-library .ap-search > input:focus,
+.ap-home .ap-search > input:focus,
+.dsh-tavern-card-search > input.dsh-tavern-card-search-input:focus,
+.dsh-tavern-library-search:focus {
+  outline: none !important;
+  border-color: var(--tui-color-field-focus-border) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tui-color-accent) 20%, transparent) !important;
+}
+.ap-library .ap-search > .ap-glyph,
+.ap-home .ap-search > .ap-glyph,
+.dsh-tavern-card-search-icon {
+  color: var(--tui-color-ink-3);
+}
+.dsh-tavern-card-search-icon { left: 11px; width: 15px; height: 15px; }
+
+/* 人物卡库搜索框走宿主 Input：外壳是 span.dsh-tavern-card-search-input，内部才是原生 input。 */
+.dsh-tavern-card-search > .dsh-tavern-card-search-input {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--tui-control-md) !important;
+  min-height: var(--tui-control-md) !important;
+  padding: 0 !important;
+  border: 1px solid var(--tui-color-field-border) !important;
+  border-radius: var(--tui-control-radius) !important;
+  background: var(--tui-color-field-bg) !important;
+  color: var(--tui-color-ink) !important;
+  transition: border-color var(--tui-motion-fast) var(--tui-ease-out), box-shadow var(--tui-motion-fast) var(--tui-ease-out);
+}
+.dsh-tavern-card-search > .dsh-tavern-card-search-input:focus-within {
+  border-color: var(--tui-color-field-focus-border) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tui-color-accent) 20%, transparent) !important;
+}
+.dsh-tavern-card-search > .dsh-tavern-card-search-input input {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 28px 0 32px !important;
+  border: 0 !important;
+  outline: none !important;
+  background: transparent !important;
+  color: var(--tui-color-ink) !important;
+  font-family: var(--tui-font-sans) !important;
+  font-size: var(--tui-text-sm) !important;
+  line-height: 1;
+}
+.dsh-tavern-card-search > .dsh-tavern-card-search-input input::placeholder { color: var(--tui-color-ink-3); }
+
+body.dsh-tavern-shell-active .dsh-card-ui-icon-btn,
+body.dsh-tavern-shell-active .ap-library .ap-pack-toolbar button.ap-icon-button,
+body.dsh-tavern-shell-active .ap-library .ap-pack-toolbar button.ap-kind-menu,
+body.dsh-tavern-shell-active .ap-home .ap-pack-toolbar button.ap-icon-button,
+body.dsh-tavern-shell-active .ap-home .ap-pack-toolbar button.ap-kind-menu,
+body.dsh-tavern-shell-active .ap-ui.ap-stage .ap-stage-page .ap-section-head button.ap-icon-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tui-control-md);
+  min-width: var(--tui-control-md);
+  height: var(--tui-control-md);
+  min-height: var(--tui-control-md);
+  padding: 0;
+  border: 1px solid var(--tui-color-border);
+  border-radius: var(--tui-control-radius);
+  background: var(--tui-color-control-bg);
+  color: var(--tui-color-ink-2);
+  font-size: var(--tui-text-sm);
+  font-weight: var(--tui-weight-medium);
+  line-height: 1;
+  transition: background-color var(--tui-motion-fast) var(--tui-ease-out), border-color var(--tui-motion-fast) var(--tui-ease-out), color var(--tui-motion-fast) var(--tui-ease-out);
+}
+.ap-library .ap-pack-toolbar button.ap-kind-menu[data-on],
+.dsh-card-ui-icon-btn.is-active,
+.dsh-card-ui-icon-btn[aria-pressed="true"],
+.dsh-tavern-card-filter-btn.is-active {
+  color: var(--tui-color-accent-active) !important;
+  background: var(--tui-color-accent-soft) !important;
+  border-color: var(--tui-color-accent-border) !important;
+}
+body.dsh-tavern-shell-active .dsh-card-ui-icon-btn:hover:not(:disabled),
+body.dsh-tavern-shell-active .ap-library .ap-pack-toolbar button.ap-icon-button:hover:not(:disabled),
+body.dsh-tavern-shell-active .ap-library .ap-pack-toolbar button.ap-kind-menu:hover:not(:disabled),
+body.dsh-tavern-shell-active .ap-home .ap-pack-toolbar button.ap-icon-button:hover:not(:disabled),
+body.dsh-tavern-shell-active .ap-home .ap-pack-toolbar button.ap-kind-menu:hover:not(:disabled),
+body.dsh-tavern-shell-active .ap-ui.ap-stage .ap-stage-page .ap-section-head button.ap-icon-button:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--tui-color-accent) 45%, var(--tui-color-border));
+  background: var(--tui-color-accent-soft);
+  color: var(--tui-color-accent-active);
+}
+
+body.dsh-tavern-shell-active .ap-ui:is(.ap-library, .ap-stage, .dsh-session-settings) button.ap-manage,
+body.dsh-tavern-shell-active .ap-ui.dsh-session-settings button.dsh-session-template-trigger,
+body.dsh-tavern-shell-active :is(.dsh-tavern-library, .dsh-tavern-presets, .dsh-tavern-resources, .dsh-tavern-user-profile, .dsh-tavern-card-memory, .dsh-tavern-status:not(.dsh-tavern-status-dashboard)) :is(.dsh-tavern-btn, .dsh-tavern-resource-import),
+body.dsh-tavern-shell-active .dsh-tavern-card-library .dsh-tavern-btn,
+body.dsh-tavern-shell-active .dsh-tavern-card-detail .dsh-tavern-btn,
+body.dsh-tavern-shell-active .dsh-tavern-card-library .dsh-tavern-card-import-hint + .dsh-tavern-library-head-actions .dsh-tavern-btn,
+body.dsh-tavern-shell-active .dsh-tavern-card-library .dsh-tavern-library-head-actions .dsh-card-ui-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: var(--tui-control-md);
+  min-height: var(--tui-control-md);
+  padding: 0 var(--tui-space-6);
+  border: 1px solid var(--tui-color-border);
+  border-radius: var(--tui-control-radius);
+  background: var(--tui-color-control-bg);
+  color: var(--tui-color-ink);
+  font-family: var(--tui-font-sans);
+  font-size: var(--tui-text-sm);
+  font-weight: var(--tui-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: none;
+}
+body.dsh-tavern-shell-active .ap-ui:is(.ap-library, .ap-stage, .dsh-session-settings) button.ap-manage:hover:not(:disabled),
+body.dsh-tavern-shell-active .ap-ui.dsh-session-settings button.dsh-session-template-trigger:hover:not(:disabled),
+body.dsh-tavern-shell-active :is(.dsh-tavern-library, .dsh-tavern-presets, .dsh-tavern-resources, .dsh-tavern-user-profile, .dsh-tavern-card-memory, .dsh-tavern-status:not(.dsh-tavern-status-dashboard)) :is(.dsh-tavern-btn, .dsh-tavern-resource-import):hover:not(:disabled),
+body.dsh-tavern-shell-active .dsh-tavern-card-library .dsh-tavern-btn:hover:not(:disabled),
+body.dsh-tavern-shell-active .dsh-tavern-card-detail .dsh-tavern-btn:hover:not(:disabled),
+body.dsh-tavern-shell-active .dsh-tavern-card-library .dsh-tavern-library-head-actions .dsh-card-ui-btn:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--tui-color-accent) 45%, var(--tui-color-border));
+  background: var(--tui-color-accent-soft);
+  color: var(--tui-color-accent-active);
+}
+:is(.dsh-tavern-library, .dsh-tavern-presets, .dsh-tavern-resources, .dsh-tavern-user-profile, .dsh-tavern-card-memory, .dsh-tavern-status:not(.dsh-tavern-status-dashboard)) .dsh-tavern-btn.primary,
+.dsh-tavern-card-library .dsh-tavern-btn.primary,
+.dsh-tavern-card-detail .dsh-tavern-btn.primary {
+  border-color: transparent;
+  background: var(--tui-color-accent);
+  color: var(--tui-color-on-accent);
+}
+:is(.dsh-tavern-library, .dsh-tavern-presets, .dsh-tavern-resources, .dsh-tavern-user-profile, .dsh-tavern-card-memory, .dsh-tavern-status:not(.dsh-tavern-status-dashboard)) .dsh-tavern-btn.primary:hover:not(:disabled),
+.dsh-tavern-card-library .dsh-tavern-btn.primary:hover:not(:disabled),
+.dsh-tavern-card-detail .dsh-tavern-btn.primary:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--tui-color-accent-active);
+  color: var(--tui-color-on-accent);
+}
+:is(.dsh-tavern-library, .dsh-tavern-presets, .dsh-tavern-resources, .dsh-tavern-user-profile, .dsh-tavern-card-memory, .dsh-tavern-status:not(.dsh-tavern-status-dashboard)) .dsh-tavern-btn.danger,
+.dsh-tavern-card-library .dsh-tavern-btn.danger,
+.dsh-tavern-card-detail .dsh-tavern-btn.danger {
+  border-color: var(--tui-color-danger-border);
+  background: var(--tui-color-danger-soft);
+  color: var(--tui-color-danger);
+}
+.dsh-tavern-card-organization .dsh-card-ui-btn.is-sm {
+  height: var(--tui-control-md);
+  min-height: var(--tui-control-md);
+  padding: 0 var(--tui-space-5);
+  border-radius: var(--tui-control-radius);
+  background: var(--tui-color-control-bg);
+  color: var(--tui-color-ink-2);
+}
+.dsh-tavern-card-organization .dsh-card-ui-btn.is-sm:hover:not(:disabled),
+.dsh-tavern-card-organization .dsh-card-ui-btn.is-sm[aria-expanded="true"] {
+  border-color: color-mix(in srgb, var(--tui-color-accent) 45%, var(--tui-color-border));
+  background: var(--tui-color-accent-soft);
+  color: var(--tui-color-accent-active);
+}
+
+/* --------------------------------------------------------------------------
+   4. 历史页面兼容桥：分区、表单行、列表行、标签
+   -------------------------------------------------------------------------- */
+.ap-ui .ap-section { padding: var(--tui-space-7) 0 var(--tui-space-1); border-top: 0; }
+.ap-ui .ap-section + .ap-section { margin-top: var(--tui-space-4); padding-top: var(--tui-space-7); border-top: 1px solid var(--tui-color-border); }
+.ap-ui .ap-section-head { min-height: 32px; gap: var(--tui-space-4); margin-bottom: var(--tui-space-3); padding-bottom: var(--tui-space-3); border-bottom: 1px solid var(--tui-color-border); }
+.ap-ui .ap-section-head h3 { margin: 0; color: var(--tui-color-ink); font-family: var(--tui-font-sans); font-size: var(--tui-text-base); font-weight: var(--tui-weight-semibold); line-height: 1.4; }
+.ap-ui .ap-section-meta { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 var(--tui-space-3); border-radius: var(--tui-radius-pill); background: color-mix(in srgb, var(--tui-color-ink) 7%, transparent); color: var(--tui-color-ink-3); font-size: var(--tui-text-xs); }
+
+.ap-ui .dsh-session-rows > :is(.fork-inline-field, .ap-switch-row) + :is(.fork-inline-field, .ap-switch-row) { border-top: 1px solid var(--tui-color-border); }
+.ap-ui .dsh-session-rows > .fork-inline-field { min-height: var(--tui-row-sm); grid-template-columns: minmax(88px, max-content) minmax(0, 1fr); }
+.ap-ui .fork-inline-label { color: var(--tui-color-ink); font-size: var(--tui-text-base); font-weight: var(--tui-weight-medium); }
+.ap-ui .ap-switch-row { min-height: var(--tui-row-sm); padding: 7px 0; }
+.ap-ui .ap-switch-row + .ap-switch-row { border-top: 1px solid var(--tui-color-border); }
+
+.ap-ui .ap-pack-row,
+.ap-home .ap-pack-row {
+  min-height: var(--tui-row-md);
+  padding: var(--tui-space-4) var(--tui-space-3);
+  gap: var(--tui-space-5);
+  border-bottom-color: var(--tui-color-border);
+}
+body.dsh-tavern-shell-active .ap-ui .ap-pack-name,
+body.dsh-tavern-shell-active .ap-home .ap-pack-name {
+  height: auto;
+  min-height: 28px;
+  color: var(--tui-color-ink);
+  font-size: var(--tui-text-base);
+  font-weight: var(--tui-weight-medium);
+  line-height: 1.4;
+}
+.dsh-tavern-wblib-where { color: var(--tui-color-ink-3); font-size: var(--tui-text-xs); }
+
+body.dsh-tavern-shell-active .ap-ui .ap-state-tag,
+body.dsh-tavern-shell-active .ap-ui button.ap-state-tag {
+  box-sizing: border-box;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 var(--tui-space-4);
+  border-radius: var(--tui-radius-xs);
+  font-size: var(--tui-text-xs);
+  font-weight: var(--tui-weight-medium);
+  line-height: 1;
+}
+.ap-ui.dsh-stage-models .fork-runtime-state,
+.dsh-tavern-wblib-count {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 var(--tui-space-4);
+  border-radius: var(--tui-radius-xs);
+  background: color-mix(in srgb, var(--tui-color-ink) 6%, transparent);
+  color: var(--tui-color-ink-2);
+  font-size: var(--tui-text-xs);
+  font-weight: var(--tui-weight-medium);
+  line-height: 1;
+}
+.dsh-tavern-card-list-view .dsh-tavern-card-script-tag,
+.dsh-tavern-card-list-view .dsh-tavern-card-grid-tag,
+.dsh-tavern-card-list-view .dsh-tavern-card-placeholder-glyph { border-radius: var(--tui-radius-xs); }
+.dsh-tavern-card-list-view .dsh-tavern-card-grid-open { min-height: var(--tui-row-lg); }
+
+/* --------------------------------------------------------------------------
+   5. 历史页面兼容桥：卡片、面板、弹窗、状态色
+   -------------------------------------------------------------------------- */
+.dsh-tavern-card-grid-open {
+  border-color: var(--tui-color-border);
+  border-radius: var(--tui-radius-lg);
+  background: var(--tui-color-surface);
+  color: var(--tui-color-ink);
+  box-shadow: var(--tui-shadow-sm);
+  transition: border-color var(--tui-motion-base) var(--tui-ease-out), box-shadow var(--tui-motion-base) var(--tui-ease-out);
+}
+.dsh-tavern-card-grid-open:hover:not(:disabled) {
+  border-color: var(--tui-color-accent-border);
+  box-shadow: var(--tui-shadow-md);
+}
+.dsh-tavern-card-grid-open:focus-visible { outline: var(--tui-focus-ring); outline-offset: var(--tui-focus-offset); }
+
+.dsh-tavern-card-picker .dsh-tavern-task-card {
+  border: 1px solid var(--tui-color-border);
+  border-radius: var(--tui-radius-lg);
+  background: var(--tui-color-surface);
+  color: var(--tui-color-ink);
+  transition: border-color var(--tui-motion-fast) var(--tui-ease-out), background-color var(--tui-motion-fast) var(--tui-ease-out), box-shadow var(--tui-motion-fast) var(--tui-ease-out);
+}
+.dsh-tavern-card-picker .dsh-tavern-task-card.is-featured {
+  border-color: color-mix(in srgb, var(--tui-color-accent) 46%, var(--tui-color-border));
+  background: color-mix(in srgb, var(--tui-color-accent) 7%, var(--tui-color-surface));
+}
+.dsh-tavern-card-picker .dsh-tavern-task-card:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--tui-color-accent) 48%, var(--tui-color-border));
+  background: color-mix(in srgb, var(--tui-color-accent) 5%, var(--tui-color-surface));
+}
+.dsh-tavern-card-picker .dsh-tavern-task-card.is-featured:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--tui-color-accent) 65%, var(--tui-color-border));
+  background: color-mix(in srgb, var(--tui-color-accent) 10%, var(--tui-color-surface));
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--tui-color-accent) 12%, transparent);
+}
+.dsh-tavern-picker-overlay .dsh-tavern-card-picker:not(.is-gallery) { border-radius: var(--tui-radius-xl); }
+
+.ap-ui.ap-stage .ap-stage-page .ap-pack-missing-group {
+  border: 1px solid var(--tui-color-warning-border);
+  border-radius: var(--tui-radius-md);
+  background: var(--tui-color-warning-soft);
+}
+.ap-ui.ap-stage .ap-stage-page .ap-pack-missing-group > .ap-state-tag {
+  height: 24px;
+  padding: 0 var(--tui-space-4);
+  border-radius: var(--tui-radius-xs);
+  background: var(--tui-color-warning-soft);
+  color: color-mix(in srgb, var(--tui-color-warning) 80%, var(--tui-color-ink));
+  font-size: var(--tui-text-xs);
+}
+.ap-ui.ap-stage .ap-stage-page .ap-pack-missing-group button.ap-manage {
+  border-color: var(--tui-color-danger-border);
+  background: transparent;
+  color: var(--tui-color-danger);
+}
+.ap-ui.ap-stage .ap-stage-page .ap-pack-missing-group button.ap-manage:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--tui-color-danger) 55%, var(--tui-color-border));
+  background: var(--tui-color-danger-soft);
+  color: var(--tui-color-danger);
+}
+
+.fork-empty,
+.dsh-tavern-empty,
+.dsh-tavern-empty-state {
+  color: var(--tui-color-ink-2);
+  font-family: var(--tui-font-sans);
+}
+.dsh-tavern-empty-state > strong { color: var(--tui-color-ink); font-size: var(--tui-text-md); font-weight: var(--tui-weight-semibold); }
+.dsh-tavern-empty-state > p,
+.fork-empty-text { color: var(--tui-color-ink-3); font-size: var(--tui-text-sm); line-height: var(--tui-leading-relaxed); }
+.dsh-tavern-empty-icon { border-radius: var(--tui-radius-lg); background: var(--tui-color-accent-soft); color: var(--tui-color-accent-active); }
+
+/* --------------------------------------------------------------------------
+   6. 跨层字体出口与深色补全
+   只统一字体族这一语义出口：--fork-font-ui 等本就间接引用 --dsh-tavern-font-sans，
+   重定义后自动跟随；不与 dream-skin 的颜色/皮肤变量竞争，玩家显式选择的皮肤字体
+   （更晚加载或更具体作用域）仍可覆盖本默认值。
+   -------------------------------------------------------------------------- */
+body.dsh-tavern-shell-active {
+  --dsh-tavern-font-sans: var(--tui-font-sans);
+  --dsh-tavern-font-display: var(--tui-font-display);
+}
+
+body[data-ds-dark-theme].dsh-tavern-shell-active {
+  --tui-color-shadow: #000;
+  --tui-overlay-bg: color-mix(in srgb, #000 62%, transparent);
+}
+
+/* 减弱动效：只关闭过渡，保留加载指示与静态反馈。 */
+@media (prefers-reduced-motion: reduce) {
+  :is(.tui-btn, .tui-icon-btn, .tui-input, .tui-select, .tui-textarea, .tui-card--interactive, .dsh-tavern-btn, .dsh-card-ui-btn, .dsh-card-ui-icon-btn, .dsh-tavern-task-card, .dsh-tavern-card-grid-open, .dsh-tavern-wb-zone, .dsh-tavern-wb-home, .dsh-tavern-wb-chip-main, .dsh-tavern-memory-tab) {
+    transition-duration: 1ms !important;
+  }
+}
