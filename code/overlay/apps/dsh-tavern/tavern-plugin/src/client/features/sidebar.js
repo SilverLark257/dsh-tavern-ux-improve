@@ -2874,6 +2874,24 @@
 				if (cancelSupported || updateStatus.phase === "cancelling") v7SecondaryAction = { label: updateStatus.phase === "cancelling" ? "正在取消…" : "取消更新", onClick: cancelUpdate, disabled: updateStatus.phase === "cancelling" };
 				else v7SecondaryAction = { label: offlineUpdateBusy ? "校验中…" : "离线安装包", onClick: function () { if (offlineImportAllowed) offlineUpdateInputRef.current?.click(); }, disabled: !offlineImportAllowed || offlineUpdateBusy, title: offlineGitBlocked ? (updateStatus.inAppUpdateBlockedReason || "当前从 Git 仓库运行，请使用 git pull 更新") : "导入离线安装包升级" };
 			}
+			// v7 的底部菜单替代了宿主账号行；把宿主原生菜单里的设置、反馈、退出登录接回自定义菜单。
+			function triggerHostMenuItem(matcher) {
+				setV7UpdateMenuOpen(false);
+				setV7SaveMenuSessionId(null);
+				window.setTimeout(function () {
+					const trigger = document.querySelector('[data-slot="settings.launcher"] button');
+					if (!trigger || typeof trigger.click !== "function") return;
+					trigger.click();
+					let attempts = 0;
+					function pickItem() {
+						const items = Array.from(document.querySelectorAll('[role="menuitem"]'));
+						const target = items.find(function (item) { return matcher(String(item.textContent || "").replace(/\s+/g, " ").trim()); });
+						if (target && typeof target.click === "function") { target.click(); return; }
+						if (attempts < 12) { attempts += 1; window.setTimeout(pickItem, 25); }
+					}
+					window.setTimeout(pickItem, 0);
+				}, 20);
+			}
 			const v7Footer = h("div", { className: "dsh-tavern-v7-menu-wrap",
 				onDragOver: function (event) { if (offlineImportAllowed) event.preventDefault(); },
 				onDrop: function (event) {
@@ -2907,6 +2925,14 @@
 					(!v7ManagedExternally && (v7PrimaryAction || v7SecondaryAction)) ? h("div", { className: "dsh-tavern-v7-update-actions" },
 						v7PrimaryAction ? h("button", { type: "button", className: "dsh-tavern-v7-pop-btn primary", disabled: v7PrimaryAction.disabled, onClick: v7PrimaryAction.onClick }, v7PrimaryAction.label) : null,
 						v7SecondaryAction ? h("button", { type: "button", className: "dsh-tavern-v7-pop-btn secondary", disabled: v7SecondaryAction.disabled, title: v7SecondaryAction.title, onClick: v7SecondaryAction.onClick }, v7SecondaryAction.label) : null) : null,
+					h("div", { className: "dsh-tavern-v7-host-links" },
+						h("button", { type: "button", className: "dsh-tavern-v7-host-link is-settings", onClick: function () { triggerHostMenuItem(function (text) { return /^设置|^Settings/i.test(text); }); } },
+							h("span", { className: "dsh-tavern-v7-host-copy" }, h("strong", null, "设置"), h("small", null, "账号、模型、插件、外观…")),
+							h(V7Glyph, { name: "chevron", size: 13 })),
+						h("button", { type: "button", className: "dsh-tavern-v7-host-link", onClick: function () { triggerHostMenuItem(function (text) { return /^意见反馈|^Feedback/i.test(text); }); } },
+							h("span", null, "意见反馈"), h(V7Glyph, { name: "chevron", size: 13 })),
+						h("button", { type: "button", className: "dsh-tavern-v7-host-link", onClick: function () { triggerHostMenuItem(function (text) { return /^退出登录|^Log\s?out|^Logout|^Sign out/i.test(text); }); } },
+							h("span", null, "退出登录"), h(V7Glyph, { name: "chevron", size: 13 }))),
 					h("button", { type: "button", className: "dsh-tavern-v7-about-link", onClick: function () { setV7UpdateMenuOpen(false); setAboutOpen(true); } },
 						h("span", null, "关于 DSH Tavern"), h(V7Glyph, { name: "chevron", size: 13 }))) : null,
 				h("button", { type: "button", className: "dsh-tavern-v7-menu-trigger", "aria-haspopup": "dialog", "aria-expanded": v7UpdateMenuOpen ? "true" : "false", onClick: function () { setV7UpdateMenuOpen(!v7UpdateMenuOpen); } },

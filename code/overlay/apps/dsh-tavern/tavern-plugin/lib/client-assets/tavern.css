@@ -11628,6 +11628,14 @@ body:has(.dsh-tavern-sidebar:not(.collapsed)) [class*="_triggerRow"]:has([data-s
 .dsh-tavern-v7-scroll-hint { flex: none; block-size: 18px; display: flex; align-items: center; justify-content: center; gap: 3px; color: var(--v7-ink-3); font-family: var(--v7-sans); font-size: 10px; font-weight: 550; line-height: 1.4; letter-spacing: .02em; white-space: nowrap; visibility: hidden; opacity: 0; pointer-events: none; transition: opacity 120ms ease; }
 .dsh-tavern-v7-scroll-hint.is-visible { visibility: visible; opacity: 1; }
 .dsh-tavern-v7-scroll-hint .dsh-tavern-v7-glyph { flex: none; }
+.dsh-tavern-v7-host-links { display: flex; flex-direction: column; gap: 1px; margin-block-end: 6px; padding-block-start: 4px; border-block-start: 1px solid var(--v7-hairline); }
+.dsh-tavern-v7-host-link { inline-size: 100%; min-block-size: 30px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 6px; border: 0; border-radius: var(--tui-radius-xs, 6px); background: transparent; color: var(--v7-ink); font-family: var(--v7-sans); font-size: 12px; font-weight: 600; line-height: 1.4; text-align: start; cursor: pointer; transition: background-color 120ms ease, color 120ms ease; }
+.dsh-tavern-v7-host-link:hover { color: var(--v7-accent); background: var(--v7-accent-hover); }
+.dsh-tavern-v7-host-link > .dsh-tavern-v7-glyph { flex: none; color: var(--v7-ink-3); }
+.dsh-tavern-v7-host-link.is-settings { min-block-size: 40px; }
+.dsh-tavern-v7-host-copy { display: flex; flex-direction: column; gap: 0; align-items: flex-start; }
+.dsh-tavern-v7-host-copy strong { color: var(--v7-ink); font-size: 12px; font-weight: 680; line-height: 1.4; }
+.dsh-tavern-v7-host-copy small { color: var(--v7-ink-3); font-size: 10px; font-weight: 500; line-height: 1.4; }
 
 /* ==========================================================================
    DSH-Tavern 设计语言 · 组件层（v3.0）
