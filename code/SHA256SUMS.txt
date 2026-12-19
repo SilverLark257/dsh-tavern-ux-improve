@@ -1,5 +1,5 @@
 921634ab9283258537af80addf5b72778c29d6c97b0ef4088f82d59ec936e841  overlay/apps/dsh-tavern/bin/profile-installation.mjs
-7278e9d02c22567b5086171d2ad7350f9fc560c3bd3c942a5de0b6dceb31bdd8  overlay/apps/dsh-tavern/bin/system-appearance-title-patch.mjs
+01ad1ff64add56f265cd4f74af0ac0574f661273bf95cc382f0f84d68a7c3d52  overlay/apps/dsh-tavern/bin/system-appearance-title-patch.mjs
 a9bd58caa623ea253af04682ae1c4c01db931da6cf8285f95e4ac57e022374e1  overlay/apps/dsh-tavern/tavern-plugin/lib/client-assets/tavern.css
 b42c76dd6895b318e10e0fa85f85552cf4496d3176f1445f65f83d06247cef30  overlay/apps/dsh-tavern/tavern-plugin/lib/client.js
 4f964b550b9d4c223991113556db22bfb2c9a8f909ef3378c6626d6470119db5  overlay/apps/dsh-tavern/tavern-plugin/package.json

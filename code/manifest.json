@@ -1,6 +1,6 @@
 {
   "name": "dsh-tavern-ux-improve-minimal-overlay",
-  "generatedAt": "2026-12-19T09:56:32.865Z",
+  "generatedAt": "2026-12-19T10:13:54.554Z",
   "upstream": {
     "repository": "https://github.com/flizzywine/dsh-tavern",
     "baselineCommit": "047bbf0e406ac7cefe083aee7157bccdad4c1257",
@@ -18,8 +18,8 @@
     {
       "status": "A",
       "path": "apps/dsh-tavern/bin/system-appearance-title-patch.mjs",
-      "size": 2583,
-      "sha256": "7278e9d02c22567b5086171d2ad7350f9fc560c3bd3c942a5de0b6dceb31bdd8"
+      "size": 3569,
+      "sha256": "01ad1ff64add56f265cd4f74af0ac0574f661273bf95cc382f0f84d68a7c3d52"
     },
     {
       "status": "A",

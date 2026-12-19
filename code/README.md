@@ -36,7 +36,27 @@
 
 不包含 `node_modules/`、运行时、`profiles/`、`profile-data/`、日志、凭据、API Key、人物卡、会话数据、历史快照或本机绝对路径。
 
-## 安装前
+## Windows 一键备份 / 安装 / 回滚
+
+适合不想手动敲命令的测试者。请先**完整解压整个压缩包**，不要只把 `.bat` 单独拖出来；`.bat` 必须和同目录的 `scripts/`、`overlay/`、`manifest.json` 放在一起。
+
+1. 完全退出 DSH-Tavern 相关进程。
+2. 双击 `1-一键备份当前版本.bat`，只备份本次会涉及的原始文件；也可以直接进入下一步，安装脚本会自动先备份。
+3. 双击 `2-一键安装改造版.bat`。首次运行若要求选择目录，请选择包含 `apps/` 文件夹的 DSH-Tavern 安装根目录。
+4. 安装完成后启动 Tavern，在浏览器按 **Ctrl + F5** 硬刷新。
+5. 如需恢复，退出 Tavern 后双击 `3-一键恢复备份.bat`，默认恢复最近一次备份；也可以按窗口提示选择历史备份。
+
+备份默认保存在：
+
+```text
+%LOCALAPPDATA%\DSH-Tavern-UX-Improve\backups\
+```
+
+回滚前还会自动创建一次 `before-rollback` 安全备份，因此撤销回滚也有记录。脚本只处理 `manifest.json` 列出的覆盖文件和标准位置的系统外观主题文件，**不会备份或删除人物卡、聊天记录、API Key、日志、profile 数据和完整运行时**。
+
+如果 Windows 或杀毒软件提示未签名脚本，确认压缩包来自本项目发布页后，可选择“更多信息 → 仍要运行”；企业电脑受策略限制时，请使用下面的手动覆盖方式。
+
+## 手动安装前
 
 1. 完全停止 Tavern 服务和相关桌面进程。
 2. 备份当前 `apps/dsh-tavern/tavern-plugin/src`、`apps/dsh-tavern/tavern-plugin/lib`、`custom-ui/`（如已存在）和 `tools/repair-tavern-ui.cjs`。
@@ -69,14 +89,20 @@ node tools/repair-tavern-ui.cjs $PWD
 
 ## 系统外观文案补丁
 
-`profile-installation.mjs` 会在支持的安装/更新流程中调用 `system-appearance-title-patch.mjs`，对 `@deepseek-ai/dsh-client-ui-theme` 的中文文案做幂等替换。
+一键安装脚本会自动尝试应用该补丁；手动复制覆盖层后，也可以在安装根目录执行：
 
-该补丁模块只导出函数，不提供独立命令行入口；如果当前运行时没有随安装流程更新，应通过受支持的安装修复/更新流程重新接入，或在确认宿主版本匹配后由自己的安装脚本调用 `patchSystemAppearanceTitle(themeDirectory)`。宿主升级后若文案锚点变化，补丁会安全跳过不匹配项，不会强制写入。
+```powershell
+node apps/dsh-tavern/bin/system-appearance-title-patch.mjs runtime/node_modules/@deepseek-ai/dsh-client-ui-theme
+```
 
-## 回滚
+`profile-installation.mjs` 则会在支持的安装/更新流程中调用同一模块。宿主升级后若文案锚点变化，补丁会安全跳过不匹配项，不会强制写入。
+
+## 手动回滚
+
+优先使用 `3-一键恢复备份.bat`。手动恢复时：
 
 1. 停止 Tavern 服务。
-2. 用安装前备份还原同名文件。
+2. 从 `%LOCALAPPDATA%\DSH-Tavern-UX-Improve\backups\<安装目录标识>\<时间戳>\files\` 中还原同名文件；安装前不存在的新增文件可移除。
 3. 若只还原了 `src/` 或 `custom-ui/`，重新执行对应构建命令。
 4. 启动服务并 Ctrl+F5 硬刷新。
 

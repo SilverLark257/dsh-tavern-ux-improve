@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 
 // 通用设置中的宿主外观组同时包含浅色/深色与系统字体设置。Tavern 自己的外观页仍叫
 // 「外观」，因此这里只调整中文文案，明确“系统设置”和“酒馆阅读设置”的边界。
@@ -70,4 +71,29 @@ export function patchSystemAppearanceTitle(directory) {
     throw error
   }
   return { changed: true, skipped }
+}
+
+const isDirectExecution = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href
+
+if (isDirectExecution) {
+  const directory = process.argv[2]
+  if (!directory) {
+    console.error('用法: node system-appearance-title-patch.mjs <dsh-client-ui-theme目录>')
+    process.exit(2)
+  }
+
+  try {
+    const result = patchSystemAppearanceTitle(directory)
+    if (result?.changed) {
+      const skipped = result.skipped?.length ? `；未匹配并跳过：${result.skipped.join(', ')}` : ''
+      console.log(`系统外观文案补丁已应用${skipped}`)
+    } else if (result?.skipped?.length) {
+      console.log(`当前宿主版本的文案锚点不匹配，已安全跳过：${result.skipped.join(', ')}`)
+    } else {
+      console.log('系统外观文案已经是目标状态，无需重复修改')
+    }
+  } catch (error) {
+    console.error(`系统外观文案补丁未应用：${error.message}`)
+    process.exit(1)
+  }
 }
