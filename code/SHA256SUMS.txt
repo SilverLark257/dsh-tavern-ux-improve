@@ -1,7 +1,7 @@
 921634ab9283258537af80addf5b72778c29d6c97b0ef4088f82d59ec936e841  overlay/apps/dsh-tavern/bin/profile-installation.mjs
 01ad1ff64add56f265cd4f74af0ac0574f661273bf95cc382f0f84d68a7c3d52  overlay/apps/dsh-tavern/bin/system-appearance-title-patch.mjs
-a9bd58caa623ea253af04682ae1c4c01db931da6cf8285f95e4ac57e022374e1  overlay/apps/dsh-tavern/tavern-plugin/lib/client-assets/tavern.css
-b42c76dd6895b318e10e0fa85f85552cf4496d3176f1445f65f83d06247cef30  overlay/apps/dsh-tavern/tavern-plugin/lib/client.js
+1117004a26d376f2a41ec593bd1a12e3e588fcde3a12bbe082719d3513e25300  overlay/apps/dsh-tavern/tavern-plugin/lib/client-assets/tavern.css
+c9312ea8a748bb9399efe7061bc703fb2edc4372acdee0edc5cbee7067ab8ec9  overlay/apps/dsh-tavern/tavern-plugin/lib/client.js
 4f964b550b9d4c223991113556db22bfb2c9a8f909ef3378c6626d6470119db5  overlay/apps/dsh-tavern/tavern-plugin/package.json
 49c3885b87ba1bbd4d9216f14f0140ca5e066aecae78ef1bb0aee3e129b0b544  overlay/apps/dsh-tavern/tavern-plugin/src/client/asset-pack-setup-ui.js
 ebfb9cb908a9e630cc939e773bd2d9bbef190174205c48cba7cc7ad74f149dfa  overlay/apps/dsh-tavern/tavern-plugin/src/client/asset-pack-ui.js
@@ -21,7 +21,7 @@ ee3f5cb8d5815fcd53e76d1111154ead164bda9a7ca24843479dc24bdd9eadb0  overlay/apps/d
 3d79a79972a7b1ee74c6d04a493e379b84c842ac8de17dfbf9dac101deda7c41  overlay/apps/dsh-tavern/tavern-plugin/src/client/features/preset-library.js
 1633db353fb3f0f46a3b2008b132bc842981f2b69c5558edebe4d40f97591807  overlay/apps/dsh-tavern/tavern-plugin/src/client/features/regex-library.js
 2dbc1b75a9f5e976d98339432aa2532e30347d94ebf3ebe41b50b19666e9b257  overlay/apps/dsh-tavern/tavern-plugin/src/client/features/resources-library.js
-3fe6ebd3a20efcee108863bc93f75a8349aba589b4f7718f482c029080ff22fb  overlay/apps/dsh-tavern/tavern-plugin/src/client/features/sidebar.js
+d093f5a7d53c67aeb3c3a71f50a953ca4fd2a39c283f3a9021f18dce01c88abe  overlay/apps/dsh-tavern/tavern-plugin/src/client/features/sidebar.js
 e5ba7176cc5e42544126947e2545648519006eddcb94acda1d0f0d0d47af9ffa  overlay/apps/dsh-tavern/tavern-plugin/src/client/features/skills.js
 0ed90d938817864f8cd3f76971cb07b328150e5c666ae09a69885b4d81477bb4  overlay/apps/dsh-tavern/tavern-plugin/src/client/features/story-transcript-list.js
 20257a6652204eee2a30d1915e3cddfc960b34103c1bb42d01de7f7cdb56e26d  overlay/apps/dsh-tavern/tavern-plugin/src/client/features/system-prompts.js
@@ -47,5 +47,5 @@ a7fac21f415fafb682019328e61e685ea8bd98ad11953e1029f1905eb68e2f09  overlay/apps/d
 a4d4ec818ccc80c626ae115e104aa3adcb2d6babc3f30d9e49bc370cc3346290  overlay/custom-ui/design-system/components.css
 86d57b0065c2207078971b63acb8d31f83812af33f9c627e78a902233f40e88e  overlay/custom-ui/design-system/README.md
 ceab9240151f969a4b46224f18c89746901655a402c8729065fb79bf06d7d505  overlay/custom-ui/design-system/tokens.css
-15e45f72aae4587df3708505a2e1ed0cf84192722959f6dc13146ce4be9c9c7a  overlay/custom-ui/tavern-overrides.css
+83c53100c5f0bed3b80e26cbb05b03dc44aff7f4bd30783665dbe5f7615dd814  overlay/custom-ui/tavern-overrides.css
 eb30b1eb3d35fa62856a87c8b15fc1c70380e14071277983e55e97d3ce77bceb  overlay/tools/repair-tavern-ui.cjs
